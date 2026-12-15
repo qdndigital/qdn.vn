@@ -93,9 +93,8 @@
 
   /* contact form — AJAX submit to Netlify (no page reload). Native POST to
      action="/thank-you" remains the no-JS fallback. */
-  var cf=document.getElementById('brief-form');
-  if(cf){
-    var st=document.getElementById('form-status');
+  document.querySelectorAll('form[name="brief"]').forEach(function(cf){
+    var st=cf.querySelector('.form-status');
     var msg={
       sending:cf.getAttribute('data-msg-sending')||'Sending…',
       ok:cf.getAttribute('data-msg-ok')||'Thanks — your brief is in.',
@@ -113,9 +112,27 @@
           if(!r.ok)throw new Error(r.status);
           cf.reset();
           say(msg.ok,'ok');
+          qdnTrack('brief_sent',{page:location.pathname});
         })
         .catch(function(){say(msg.err,'err');})
         .finally(function(){if(btn)btn.disabled=false;});
     });
-  }
+  });
 })();
+
+/* Conversion events. Sent only if an analytics tool is loaded on the page
+   (Plausible or GA4, switched on in Base.astro by an environment variable); otherwise a no-op. */
+function qdnTrack(name,props){
+  try{
+    if(window.plausible)window.plausible(name,{props:props});
+    if(window.gtag)window.gtag('event',name,props);
+  }catch(e){}
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',p={page:location.pathname};
+  if(h.indexOf('mailto:')===0)qdnTrack('contact_email',p);
+  else if(/^tel:|wa\.me|zalo\.me/.test(h))qdnTrack('contact_chat',p);
+  else if(/\/contact\/?$/.test(h))qdnTrack('cta_contact',p);
+  else if(/apps\.shopify\.com|qone\.work|qprive\.com/.test(h))qdnTrack('outbound_product',Object.assign({to:a.hostname},p));
+});

@@ -3,6 +3,8 @@
 import Base from '../../layouts/Base.astro';
 import En from '../redesign/ArticleEn.astro';
 import Vi from '../redesign/ArticleVi.astro';
+import MEn from '../redesign/ArticleMEn.astro';
+import MVi from '../redesign/ArticleMVi.astro';
 import '../../styles/redesign.css';
 import { getLangFromUrl } from '../../i18n/utils';
 const lang = getLangFromUrl(Astro.url);
@@ -11,5 +13,6 @@ const meta = lang === 'vi'
   : { title: 'Built it with AI? The last 20% nobody shows you — QDN', desc: 'What usually breaks between an AI-built demo and a product people pay for — and an eight-point check you can run in an afternoon.' };
 ---
 <Base title={meta.title} description={meta.desc} page="article">
-  {lang === 'vi' ? <Vi /> : <En />}
+  <div class="qd-dk">{lang === 'vi' ? <Vi /> : <En />}</div>
+  <div class="qd-mb">{lang === 'vi' ? <MVi /> : <MEn />}</div>
 </Base>

@@ -23,6 +23,9 @@ const ogLocaleAlt = lang === 'vi' ? 'en_US' : 'vi_VN';
 // Structured data: organisation, website, this page, breadcrumb and page-specific nodes (see src/lib/seo.ts)
 const jsonld = page ? pageGraph(lang, page, title, description) : null;
 const isArticle = page === 'article';
+// Optional analytics with conversion events (form sent, email/Zalo clicks): set either variable in Netlify to switch it on.
+const GA4 = import.meta.env.PUBLIC_GA4_ID;
+const PLAUSIBLE = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 ---
 
 <!doctype html>
@@ -74,6 +77,9 @@ const isArticle = page === 'article';
     <link rel="sitemap" href="/sitemap.xml" />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
+    {PLAUSIBLE && <script defer is:inline data-domain={PLAUSIBLE} src="https://plausible.io/js/script.js"></script>}
+    {GA4 && <script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${GA4}`}></script>}
+    {GA4 && <script is:inline define:vars={{ GA4 }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',GA4);</script>}
   </head>
   <body>
     <Header />

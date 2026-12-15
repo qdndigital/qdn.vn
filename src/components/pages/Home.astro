@@ -3,11 +3,14 @@
 import Base from '../../layouts/Base.astro';
 import En from '../redesign/HomeEn.astro';
 import Vi from '../redesign/HomeVi.astro';
+import MEn from '../redesign/HomeMEn.astro';
+import MVi from '../redesign/HomeMVi.astro';
 import '../../styles/redesign.css';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 const lang = getLangFromUrl(Astro.url);
 const m = useTranslations(lang).home;
 ---
 <Base title={m.metaTitle} description={m.metaDesc} page="home">
-  {lang === 'vi' ? <Vi /> : <En />}
+  <div class="qd-dk">{lang === 'vi' ? <Vi /> : <En />}</div>
+  <div class="qd-mb">{lang === 'vi' ? <MVi /> : <MEn />}</div>
 </Base>
