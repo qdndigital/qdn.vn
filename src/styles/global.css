@@ -19,11 +19,6 @@
     --ease:cubic-bezier(.2,.7,.2,1);
   }
   body { @apply bg-paper text-ink font-sans antialiased leading-relaxed; letter-spacing:-.01em; }
-  body::before {
-    content:""; @apply fixed inset-0 z-0 pointer-events-none;
-    background-image:linear-gradient(rgba(30,30,26,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(30,30,26,.045) 1px,transparent 1px);
-    background-size:34px 34px;
-  }
   header, section, footer { @apply relative z-10; }
   a { @apply text-inherit no-underline; }
   svg { @apply block; }

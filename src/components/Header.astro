@@ -1,43 +1,40 @@
 ---
-import Logo from './Logo.astro';
-import { getLangFromUrl, useTranslations, localizePath, stripLang, alternates } from '../i18n/utils';
+// Header — matches the design canvas (Nav component). Mobile: menu button + slide-down panel.
+import { getLangFromUrl, localizePath, stripLang, alternates } from '../i18n/utils';
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const vi = lang === 'vi';
 const base = stripLang(Astro.url.pathname);
-const alt = alternates(Astro.url.pathname);
+const alt = /^\/(vi\/)?404\/?$/.test(Astro.url.pathname) ? { base: "/", en: "/", vi: "/vi" } : alternates(Astro.url.pathname);
 const L = (p: string) => localizePath(p, lang);
-
-const items: [string, string][] = [
-  ['/', t.nav.home],
-  ['/services', t.nav.services],
-  ['/shopify', t.nav.shopify],
-  ['/products', t.nav.products],
-  ['/work', t.nav.work],
-  ['/about', t.nav.studio],
-  ['/journal', t.nav.journal],
-  ['/contact', t.nav.contact],
+const items: [string, string, string][] = [
+  ['/', 'home', 'trang chủ'], ['/services', 'services', 'dịch vụ'], ['/shopify', 'shopify', 'shopify'],
+  ['/products', 'products', 'sản phẩm'], ['/work', 'work', 'dự án'], ['/about', 'about', 'giới thiệu'],
+  ['/journal', 'journal', 'blog'], ['/contact', 'contact', 'liên hệ'],
 ];
+const isOn = (href: string) => href === '/' ? base === '/' : base === href || base.startsWith(href + '/');
+const cta = vi ? 'Bắt đầu dự án' : 'Start a project';
 ---
-<header class="site">
-  <div class="wrap nav">
-    <a href={L('/')} class="logo">
-      <Logo class="logomark" />
-    </a>
-    <nav class="nav-links" id="nav-links">
-      {items.map(([href, label]) => <a href={L(href)} class={base === href ? 'active' : ''}>{label}</a>)}
-      <div class="lang-sw lang-sw-m lg:hidden" aria-label={t.nav.language}>
-        <a href={alt.en} hreflang="en" class={lang === 'en' ? 'on' : ''}>EN</a>
-        <a href={alt.vi} hreflang="vi" class={lang === 'vi' ? 'on' : ''}>VI</a>
-      </div>
+<header class="qh">
+  <div class="qh-in">
+    <a href={L('/')} aria-label={vi ? 'Trang chủ QDN' : 'QDN home'} class="qh-home"><svg viewBox="0 140 824.43 260" class="qh-logo" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M77.97 140L216.54 140A75.37 75.37 0 0 1 291.91 215.37L291.91 285.61A43.09 43.09 0 0 0 265.59 276.63L220.16 276.63L220.15 233.17A28.76 28.76 0 0 0 191.4 204.42L97.4 204.42A25.64 25.64 0 0 0 71.76 230.05L71.76 311.730A25.25 25.25 0 0 0 97.01 336.98L153.14 336.98L153.14 373.67A43.09 43.09 0 0 0 162.12 400L74.33 400A74.33 74.33 0 0 1 0 325.67L0 217.97A77.97 77.97 0 0 1 77.97 140Z"></path><path fill="#E5662C" d="M196.23 293.40H265.59A26.33 26.33 0 0 1 291.91 319.72V373.68A26.33 26.33 0 0 1 265.59 400.00H196.23A26.33 26.33 0 0 1 169.91 373.68V319.72A26.33 26.33 0 0 1 196.23 293.40Z"></path><path fill="currentColor" fill-rule="evenodd" d="M332.43 205.16H478.98A84.4 84.4 0 0 1 563.38 289.56V315.6A84.4 84.4 0 0 1 478.98 400H332.43A11 11 0 0 1 321.43 389V216.16A11 11 0 0 1 332.43 205.16ZM386.89 255.49H461.46A45.61 45.61 0 0 1 507.07 301.1V301.1A45.61 45.61 0 0 1 461.46 346.7H386.89A5.86 5.86 0 0 1 381.03 340.84V261.36A5.86 5.86 0 0 1 386.89 255.49Z"></path><path fill="currentColor" d="M590.47 205.16L641.67 205.16L761.51 318.78L761.51 205.16L813.43 205.16A11 11 0 0 1 824.43 216.16L824.43 389A11 11 0 0 1 813.43 400L761.51 400L641.67 286.38L641.67 400L590.47 400A11 11 0 0 1 579.47 389L579.47 216.16A11 11 0 0 1 590.47 205.16Z"></path></svg></a>
+    <nav aria-label={vi ? 'Điều hướng chính' : 'Main'} class="qh-nav" id="qh-nav">
+      {items.map(([href, en, v]) => <a href={L(href)} class={isOn(href) ? 'on' : ''} aria-current={isOn(href) ? 'page' : undefined}>{vi ? v : en}</a>)}
+      <a href={L('/contact')} class="qh-cta qh-cta-m">{cta}</a>
     </nav>
-    <div class="nav-cta">
-      <div class="lang-sw hidden lg:flex" aria-label={t.nav.language}>
-        <a href={alt.en} hreflang="en" class={lang === 'en' ? 'on' : ''}>EN</a>
-        <a href={alt.vi} hreflang="vi" class={lang === 'vi' ? 'on' : ''}>VI</a>
-      </div>
-      <a href={L('/contact')} class="btn btn-ink">{t.nav.cta}</a>
-      <button class="menu-btn" aria-label={t.nav.openMenu} aria-controls="nav-links" aria-expanded="false"><svg class="ic-open" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+    <div class="qh-right">
+      <span class="qh-lang" aria-label={vi ? 'Ngôn ngữ' : 'Language'}>
+        <a href={alt.en} hreflang="en" class={!vi ? 'on' : ''}>EN</a><a href={alt.vi} hreflang="vi" class={vi ? 'on' : ''}>VI</a>
+      </span>
+      <a href={L('/contact')} class="qh-cta qh-cta-d">{cta}</a>
+      <button type="button" class="qh-menu" aria-controls="qh-nav" aria-expanded="false" aria-label={vi ? 'Mở menu' : 'Open menu'}>
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </header>
-<div class="nav-overlay"></div>
+<script is:inline>
+(function(){var h=document.querySelector('.qh'),b=h&&h.querySelector('.qh-menu');if(!b)return;
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');document.body.style.overflow=o?'hidden':'';});
+h.querySelectorAll('.qh-nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');document.body.style.overflow='';});});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');document.body.style.overflow='';}});})();
+</script>

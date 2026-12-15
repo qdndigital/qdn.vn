@@ -1,36 +1,42 @@
 ---
-import Logo from './Logo.astro';
-import { getLangFromUrl, useTranslations, localizePath } from '../i18n/utils';
+// Footer — matches the design canvas (Foot component).
+import { getLangFromUrl, localizePath } from '../i18n/utils';
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const vi = lang === 'vi';
 const L = (p: string) => localizePath(p, lang);
+const f = vi
+  ? { tagline: 'Phần mềm vận hành doanh nghiệp của bạn — app may đo, SaaS riêng và app Shopify.', place: 'Đà Nẵng, Việt Nam',
+      cols: [['Xây dựng', [['chuyển đổi số', '/services'], ['ai & tự động hóa', '/services'], ['web & di động', '/services'], ['shopify', '/shopify']]],
+             ['Sản phẩm', [['qone', '/products'], ['qsortby', '/products'], ['qpushly', '/products'], ['qprive', '/products']]],
+             ['Studio', [['dự án', '/work'], ['giới thiệu', '/about'], ['blog', '/journal'], ['liên hệ', '/contact']]]] }
+  : { tagline: 'Software that runs your business — custom apps, our own SaaS and Shopify apps.', place: 'Da Nang, Vietnam',
+      cols: [['Build', [['digital transformation', '/services'], ['ai & automation', '/services'], ['web & mobile', '/services'], ['shopify', '/shopify']]],
+             ['Products', [['qone', '/products'], ['qsortby', '/products'], ['qpushly', '/products'], ['qprive', '/products']]],
+             ['Studio', [['work', '/work'], ['about', '/about'], ['journal', '/journal'], ['contact', '/contact']]]] };
+// Company legal details — fill these in to show the legal line (kept hidden while empty).
+const legal = vi
+  ? { name: 'Công ty TNHH QDN · MST 0402221880', address: '8 Lưu Quý Kỳ, P. Hòa Cường, TP. Đà Nẵng, Việt Nam' }
+  : { name: 'QDN Company Limited · Tax ID 0402221880', address: '8 Luu Quy Ky Street, Hoa Cuong Ward, Da Nang City, Vietnam' };
+const phone = { label: '+84 768 018 866', tel: '+84768018866' };
 ---
-<footer class="site">
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a href={L('/')} class="logo">
-          <Logo class="logofull" tagline />
-        </a>
-        <p class="fd">{t.footer.tagline}</p>
+<footer class="qf">
+  <div class="qf-in">
+    <div class="qf-top">
+      <div class="qf-brand">
+        <a href={L('/')} aria-label="QDN" class="qf-home"><svg viewBox="0 140 824.43 260" class="qf-logo" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M77.97 140L216.54 140A75.37 75.37 0 0 1 291.91 215.37L291.91 285.61A43.09 43.09 0 0 0 265.59 276.63L220.16 276.63L220.15 233.17A28.76 28.76 0 0 0 191.4 204.42L97.4 204.42A25.64 25.64 0 0 0 71.76 230.05L71.76 311.730A25.25 25.25 0 0 0 97.01 336.98L153.14 336.98L153.14 373.67A43.09 43.09 0 0 0 162.12 400L74.33 400A74.33 74.33 0 0 1 0 325.67L0 217.97A77.97 77.97 0 0 1 77.97 140Z"></path><path fill="#E5662C" d="M196.23 293.40H265.59A26.33 26.33 0 0 1 291.91 319.72V373.68A26.33 26.33 0 0 1 265.59 400.00H196.23A26.33 26.33 0 0 1 169.91 373.68V319.72A26.33 26.33 0 0 1 196.23 293.40Z"></path><path fill="currentColor" fill-rule="evenodd" d="M332.43 205.16H478.98A84.4 84.4 0 0 1 563.38 289.56V315.6A84.4 84.4 0 0 1 478.98 400H332.43A11 11 0 0 1 321.43 389V216.16A11 11 0 0 1 332.43 205.16ZM386.89 255.49H461.46A45.61 45.61 0 0 1 507.07 301.1V301.1A45.61 45.61 0 0 1 461.46 346.7H386.89A5.86 5.86 0 0 1 381.03 340.84V261.36A5.86 5.86 0 0 1 386.89 255.49Z"></path><path fill="currentColor" d="M590.47 205.16L641.67 205.16L761.51 318.78L761.51 205.16L813.43 205.16A11 11 0 0 1 824.43 216.16L824.43 389A11 11 0 0 1 813.43 400L761.51 400L641.67 286.38L641.67 400L590.47 400A11 11 0 0 1 579.47 389L579.47 216.16A11 11 0 0 1 590.47 205.16Z"></path></svg></a>
+        <p class="qf-tag">{f.tagline}</p>
+        <p class="qf-legal">
+          {legal.name}<br />
+          {legal.address}<br />
+          <a href={`tel:${phone.tel}`}>{phone.label}</a> · <a href="mailto:hello@qdn.vn">hello@qdn.vn</a>
+        </p>
       </div>
-      <div>
-        <h2>{t.footer.colBuild}</h2>
-        {t.footer.lBuild.map((label) => (
-          <a href={L(label === 'shopify' ? '/shopify' : '/services')}>{label}</a>
+      <div class="qf-cols">
+        {f.cols.map(([h, links]) => (
+          <div class="qf-col"><span class="qf-h">{h}</span>{(links as string[][]).map(([t, href]) => <a href={L(href)}>{t}</a>)}</div>
         ))}
       </div>
-      <div>
-        <h2>{t.footer.colProducts}</h2>
-        {t.footer.lProducts.map((label) => <a href={L('/products')}>{label}</a>)}
-      </div>
-      <div>
-        <h2>{t.footer.colStudio}</h2>
-        <a href={L('/about')}>{t.footer.lStudioAbout}</a>
-        <a href={L('/journal')}>{t.footer.lStudioJournal}</a>
-        <a href={L('/contact')}>{t.footer.lStudioContact}</a>
-      </div>
     </div>
-    <div class="fbar"><span>{t.footer.copyright}</span><span>{t.footer.fbarRight}</span></div>
+    <div class="qf-bar"><span>© 2026 QDN · qdn.vn</span><span>{f.place}</span></div>
   </div>
 </footer>

@@ -22,3 +22,9 @@
   to   = "https://qdn.vn/:splat"
   status = 301
   force = true
+# Plain-text files for AI assistants: serve as UTF-8 so Vietnamese names read correctly.
+[[headers]]
+  for = "/llms*.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=3600"

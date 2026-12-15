@@ -1,19 +1,29 @@
 # QDN — qdn.vn
+# Everyone, including AI search and assistant crawlers, may read the whole public site.
 User-agent: *
 Allow: /
+Disallow: /thank-you
+Disallow: /vi/thank-you
 
-# AI / LLM crawlers welcome
-User-agent: GPTBot
-Allow: /
+# AI search / assistant crawlers — explicitly welcome
 User-agent: OAI-SearchBot
-Allow: /
 User-agent: ChatGPT-User
-Allow: /
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: ClaudeBot
-Allow: /
 User-agent: PerplexityBot
-Allow: /
+User-agent: Perplexity-User
 User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+User-agent: meta-externalagent
+User-agent: CCBot
 Allow: /
+Disallow: /thank-you
+Disallow: /vi/thank-you
 
 Sitemap: https://qdn.vn/sitemap.xml
+# AI-readable summaries: https://qdn.vn/llms.txt · full text: https://qdn.vn/llms-full.txt

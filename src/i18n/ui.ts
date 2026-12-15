@@ -6,7 +6,7 @@ export type Lang = 'en' | 'vi';
 const en = {
   nav: {
     home: 'home', services: 'services', shopify: 'shopify', products: 'products', work: 'work',
-    studio: 'studio', journal: 'journal', contact: 'contact',
+    studio: 'about', journal: 'journal', contact: 'contact',
     cta: 'Start a project', openMenu: 'Open menu', closeMenu: 'Close menu',
     language: 'Language',
   },
@@ -43,8 +43,8 @@ const en = {
     fbarRight: 'Mockup in a day · shipped fast',
   },
   home: {
-    metaTitle: 'QDN — Idea to market, faster | qdn.vn',
-    metaDesc: 'QDN is a product & AI studio that takes your idea to market faster — a clickable AI mockup in a day, then a premium web, mobile or SaaS product shipped in weeks.',
+    metaTitle: 'QDN — Software that runs your business | qdn.vn',
+    metaDesc: "Custom apps, AI agents and Shopify for companies going digital — plus our own SaaS and Shopify apps. A clickable mockup in a day, live in weeks. Da Nang.",
     heroLab: 'PRODUCT & AI STUDIO',
     heroH1: 'Idea to market,<br>faster<span class="tdot">.</span>',
     heroLead: 'QDN builds web, mobile and SaaS products. We use AI to turn your idea into a working mockup in a day — then ship fast to market.',
@@ -125,8 +125,8 @@ const en = {
     ctaP: 'Tell us the idea. We’ll get you a mockup fast — and a premium product to market, early.',
   },
   services: {
-    metaTitle: 'Services — QDN',
-    metaDesc: 'Web, mobile, AI, e-commerce, automation and product strategy — every build AI-accelerated by QDN to reach market faster.',
+    metaTitle: 'Services — Digital transformation, AI & apps | QDN',
+    metaDesc: "ERP and operations systems, dashboards, AI agents, web and mobile apps, and AI prototypes taken to production — built around how your business really works.",
     crumb: 'services',
     pheroH1: 'What we <span class="it">build</span>',
     pheroP: 'Web, mobile and AI apps — and full SaaS products. Every discipline is AI-accelerated, so you get premium work delivered sooner.',
@@ -143,8 +143,8 @@ const en = {
     ctaP: 'Tell us the problem. We bring the craft — and the speed.',
   },
   products: {
-    metaTitle: 'Products — QDN',
-    metaDesc: 'QOne, QSortby, NA ERP, SALT ERP and VPP POS — products and platforms QDN designed, built and shipped across SaaS, ERP, commerce and POS.',
+    metaTitle: 'Products — QOne and Shopify apps | QDN',
+    metaDesc: "QOne for service companies, and QSortby, QPushly and QPrive for Shopify merchants — products QDN designs, builds and supports.",
     crumb: 'products',
     pheroH1: 'Our <span class="it">products</span>',
     pheroP: 'Software and platforms we designed, built and shipped — proof we build premium products across SaaS, ERP, commerce and POS.',
@@ -159,8 +159,8 @@ const en = {
     ctaP: 'We can build yours with the same hands — and the same speed.',
   },
   shopify: {
-    metaTitle: 'Shopify Agency — QDN',
-    metaDesc: 'A Shopify agency that ships: custom themes, published App Store apps, checkout & Functions, headless storefronts, integrations and migrations. We build our own Shopify apps, too.',
+    metaTitle: 'Shopify agency in Da Nang — themes, apps, Plus | QDN',
+    metaDesc: "Six senior Shopify developers building on Shopify since 2017: custom themes, apps, checkout, Plus and integrations — plus our own apps on the Shopify App Store.",
     crumb: 'shopify',
     pheroH1: 'Your <span class="it">Shopify</span> agency',
     pheroP: 'Themes, apps and custom builds — done to a premium standard, delivered fast. We ship our own App Store apps, so we know the platform inside out.',
@@ -180,8 +180,8 @@ const en = {
     ctaP: 'Theme, app or a custom build — tell us the goal and we’ll ship it.',
   },
   about: {
-    metaTitle: 'About — QDN',
-    metaDesc: 'QDN is a senior product & AI studio in Vietnam — we use AI to take ideas to market faster, then finish by hand to a premium standard.',
+    metaTitle: 'About QDN — a software studio in Da Nang',
+    metaDesc: "15 years building software across e-commerce, education, real estate, hospitality and logistics. Meet the studio behind QOne and Apps by QDN.",
     crumb: 'studio',
     pheroH1: 'Who is <span class="it">QDN</span>',
     pheroP: 'A product & AI studio in Vietnam. We build premium apps and SaaS for clients — and our own products — using AI to deliver faster, without dropping quality.',
@@ -209,8 +209,8 @@ const en = {
     ctaP: 'We would love to hear what you are working on.',
   },
   work: {
-    metaTitle: 'Work — QDN',
-    metaDesc: 'Selected work QDN designed, built and shipped across industries — premium products, delivered faster.',
+    metaTitle: 'Work — systems, platforms and apps | QDN',
+    metaDesc: "Selected systems, platforms and apps QDN built for companies in e-commerce, education, real estate, hospitality and logistics.",
     crumb: 'work',
     pheroH1: 'The <span class="it">archive</span>',
     pheroP: 'Selected work — each one designed, built and shipped to standard. New entries, faster than ever.',
@@ -226,8 +226,8 @@ const en = {
     ctaP: 'Tell us the challenge. We design the structure — and ship.',
   },
   journal: {
-    metaTitle: 'Journal — QDN',
-    metaDesc: 'Notes from QDN on AI, speed, craft and shipping premium software faster.',
+    metaTitle: 'Journal — notes on building software that works | QDN',
+    metaDesc: "Practical notes on AI, digital transformation, Shopify and taking AI-built prototypes to production.",
     crumb: 'journal',
     pheroH1: 'The <span class="it">journal</span>',
     pheroP: 'Notes from the studio on AI, speed, craft and shipping software in a new era.',
@@ -244,8 +244,8 @@ const en = {
     ctaP: 'We are always happy to talk through ideas.',
   },
   contact: {
-    metaTitle: 'Contact — QDN',
-    metaDesc: 'Tell QDN what you’re building — we’ll get you a clickable mockup fast, and a premium product to market, early.',
+    metaTitle: 'Contact — start a project | QDN',
+    metaDesc: "Tell us about your idea or your current tools. We reply within one business day — usually with a clickable mockup soon after.",
     crumb: 'contact',
     pheroH1: 'Make your <span class="it">move</span>',
     pheroP: 'Tell us what you are building — we will get you a mockup fast, and a premium product to market, early.',
@@ -262,7 +262,7 @@ const en = {
     note: 'Goes straight to our inbox via Netlify — we reply within one business day.',
     msgSending: 'Sending…',
     msgOk: 'Thanks — your brief is in. We reply within one business day.',
-    msgErr: 'Could not send right now — email quang.dinh@qdn.vn and we’ll jump on it.',
+    msgErr: 'Could not send right now — email hello@qdn.vn and we’ll jump on it.',
   },
   thankyou: {
     metaTitle: 'Thank you — QDN',
@@ -277,7 +277,7 @@ const en = {
 const vi: typeof en = {
   nav: {
     home: 'trang chủ', services: 'dịch vụ', shopify: 'shopify', products: 'sản phẩm', work: 'dự án',
-    studio: 'studio', journal: 'nhật ký', contact: 'liên hệ',
+    studio: 'giới thiệu', journal: 'blog', contact: 'liên hệ',
     cta: 'Bắt đầu dự án', openMenu: 'Mở menu', closeMenu: 'Đóng menu',
     language: 'Ngôn ngữ',
   },
@@ -314,8 +314,8 @@ const vi: typeof en = {
     fbarRight: 'Mockup trong 1 ngày · bàn giao nhanh',
   },
   home: {
-    metaTitle: 'QDN — Idea to market, faster | qdn.vn',
-    metaDesc: 'QDN là studio sản phẩm & AI đưa ý tưởng của bạn ra thị trường nhanh hơn — mockup AI bấm được trong 1 ngày, rồi sản phẩm web, mobile hoặc SaaS cao cấp bàn giao trong vài tuần.',
+    metaTitle: 'QDN — Phần mềm vận hành doanh nghiệp bạn | qdn.vn',
+    metaDesc: "Phần mềm may đo, AI agent và Shopify cho doanh nghiệp chuyển đổi số — cùng SaaS và app Shopify riêng. Mockup trong 1 ngày, chạy thật sau vài tuần. Đà Nẵng.",
     heroLab: 'STUDIO SẢN PHẨM & AI',
     // brand tagline — never translated (brand guide v2.8)
     heroH1: 'Idea to market,<br>faster<span class="tdot">.</span>',
@@ -393,8 +393,8 @@ const vi: typeof en = {
     ctaP: 'Kể chúng tôi nghe ý tưởng. Chúng tôi đưa bạn mockup thật nhanh — và một sản phẩm cao cấp ra thị trường, sớm.',
   },
   services: {
-    metaTitle: 'Dịch vụ — QDN',
-    metaDesc: 'Web, mobile, AI, thương mại điện tử, tự động hóa và chiến lược sản phẩm — mọi hạng mục đều được QDN tăng tốc bằng AI để ra thị trường nhanh hơn.',
+    metaTitle: 'Dịch vụ — Chuyển đổi số, AI & app | QDN',
+    metaDesc: "ERP và hệ thống vận hành, dashboard, AI agent, app web và di động, đưa prototype AI thành sản phẩm — xây đúng theo cách doanh nghiệp bạn vận hành.",
     crumb: 'dịch vụ',
     pheroH1: 'Chúng tôi <span class="it">xây</span> gì',
     pheroP: 'App web, mobile và AI — cùng sản phẩm SaaS trọn vẹn. Mọi hạng mục đều được tăng tốc bằng AI, nên bạn nhận sản phẩm cao cấp sớm hơn.',
@@ -411,8 +411,8 @@ const vi: typeof en = {
     ctaP: 'Kể chúng tôi nghe vấn đề. Chúng tôi mang đến tay nghề — và tốc độ.',
   },
   products: {
-    metaTitle: 'Sản phẩm — QDN',
-    metaDesc: 'QOne, QSortby, NA ERP, SALT ERP và VPP POS — sản phẩm và nền tảng do QDN thiết kế, xây và bàn giao trên SaaS, ERP, thương mại và POS.',
+    metaTitle: 'Sản phẩm — QOne và app Shopify | QDN',
+    metaDesc: "QOne cho doanh nghiệp dịch vụ, cùng QSortby, QPushly và QPrive cho chủ shop Shopify — sản phẩm do QDN thiết kế, xây dựng và hỗ trợ.",
     crumb: 'sản phẩm',
     pheroH1: 'Sản phẩm của <span class="it">chúng tôi</span>',
     pheroP: 'Phần mềm và nền tảng do chúng tôi thiết kế, xây và bàn giao — bằng chứng chúng tôi làm sản phẩm cao cấp trên SaaS, ERP, thương mại và POS.',
@@ -427,8 +427,8 @@ const vi: typeof en = {
     ctaP: 'Chúng tôi xây cho bạn bằng đúng đôi tay đó — và đúng tốc độ đó.',
   },
   shopify: {
-    metaTitle: 'Shopify Agency — QDN',
-    metaDesc: 'Agency Shopify thực chiến: theme tùy biến, app đã publish lên App Store, checkout & Functions, storefront headless, tích hợp và migration. Chúng tôi cũng tự làm app Shopify.',
+    metaTitle: 'Agency Shopify tại Đà Nẵng — theme, app, Plus | QDN',
+    metaDesc: "Sáu lập trình viên Shopify senior, làm Shopify từ 2017: theme riêng, app, checkout, Plus và tích hợp — cùng app riêng trên Shopify App Store.",
     crumb: 'shopify',
     pheroH1: 'Agency <span class="it">Shopify</span> của bạn',
     pheroP: 'Theme, app và build tùy biến — chuẩn cao cấp, bàn giao nhanh. Chúng tôi tự publish app lên App Store nên hiểu nền tảng đến tận gốc.',
@@ -448,8 +448,8 @@ const vi: typeof en = {
     ctaP: 'Theme, app hay build tùy biến — nói mục tiêu, chúng tôi bàn giao.',
   },
   about: {
-    metaTitle: 'Giới thiệu — QDN',
-    metaDesc: 'QDN là studio sản phẩm & AI giàu kinh nghiệm tại Việt Nam — dùng AI đưa ý tưởng ra thị trường nhanh hơn, rồi hoàn thiện bằng tay theo chuẩn cao cấp.',
+    metaTitle: 'Giới thiệu QDN — studio phần mềm tại Đà Nẵng',
+    metaDesc: "15 năm làm phần mềm cho thương mại điện tử, giáo dục, bất động sản, khách sạn và logistics. Studio đứng sau QOne và Apps by QDN.",
     crumb: 'studio',
     pheroH1: 'QDN là <span class="it">ai</span>',
     pheroP: 'Một studio sản phẩm & AI tại Việt Nam. Chúng tôi xây app và SaaS cao cấp cho khách hàng — và cho chính mình — dùng AI để bàn giao nhanh hơn mà không giảm chất lượng.',
@@ -477,8 +477,8 @@ const vi: typeof en = {
     ctaP: 'Chúng tôi rất muốn nghe bạn đang làm gì.',
   },
   work: {
-    metaTitle: 'Dự án — QDN',
-    metaDesc: 'Tuyển chọn dự án QDN đã thiết kế, xây và bàn giao trên nhiều ngành — sản phẩm cao cấp, bàn giao nhanh hơn.',
+    metaTitle: 'Dự án — hệ thống, nền tảng và app | QDN',
+    metaDesc: "Một số hệ thống, nền tảng và app QDN đã xây cho doanh nghiệp trong thương mại điện tử, giáo dục, bất động sản, khách sạn và logistics.",
     crumb: 'dự án',
     pheroH1: 'Kho <span class="it">dự án</span>',
     pheroP: 'Tuyển chọn dự án — mỗi dự án được thiết kế, xây và bàn giao đúng chuẩn. Dự án mới, nhanh hơn bao giờ hết.',
@@ -494,8 +494,8 @@ const vi: typeof en = {
     ctaP: 'Kể chúng tôi nghe thử thách. Chúng tôi dựng cấu trúc — và bàn giao.',
   },
   journal: {
-    metaTitle: 'Nhật ký — QDN',
-    metaDesc: 'Ghi chép từ studio QDN về AI, tốc độ, tay nghề và chuyện bàn giao phần mềm cao cấp nhanh hơn.',
+    metaTitle: 'Blog — ghi chép về phần mềm chạy thật | QDN',
+    metaDesc: "Ghi chép thực tế về AI, chuyển đổi số, Shopify và đưa prototype làm bằng AI thành sản phẩm.",
     crumb: 'nhật ký',
     pheroH1: 'Trang <span class="it">nhật ký</span>',
     pheroP: 'Ghi chép từ studio về AI, tốc độ, tay nghề và chuyện bàn giao phần mềm trong kỷ nguyên mới.',
@@ -512,8 +512,8 @@ const vi: typeof en = {
     ctaP: 'Chúng tôi luôn sẵn lòng trao đổi ý tưởng.',
   },
   contact: {
-    metaTitle: 'Liên hệ — QDN',
-    metaDesc: 'Kể QDN nghe bạn đang xây gì — chúng tôi đưa bạn mockup bấm được thật nhanh, và một sản phẩm cao cấp ra thị trường, sớm.',
+    metaTitle: 'Liên hệ — bắt đầu dự án | QDN',
+    metaDesc: "Kể chúng tôi nghe ý tưởng hoặc công cụ bạn đang dùng. Phản hồi trong 1 ngày làm việc — thường kèm mockup bấm thử được ngay sau đó.",
     crumb: 'liên hệ',
     pheroH1: 'Ra <span class="it">quyết định</span>',
     pheroP: 'Kể chúng tôi nghe bạn đang xây gì — chúng tôi đưa bạn mockup thật nhanh, và một sản phẩm cao cấp ra thị trường, sớm.',
@@ -530,7 +530,7 @@ const vi: typeof en = {
     note: 'Gửi thẳng vào hộp thư của chúng tôi qua Netlify — phản hồi trong một ngày làm việc.',
     msgSending: 'Đang gửi…',
     msgOk: 'Cảm ơn — đã nhận brief của bạn. Chúng tôi phản hồi trong một ngày làm việc.',
-    msgErr: 'Chưa gửi được — email quang.dinh@qdn.vn để chúng tôi xử lý ngay.',
+    msgErr: 'Chưa gửi được — email hello@qdn.vn để chúng tôi xử lý ngay.',
   },
   thankyou: {
     metaTitle: 'Cảm ơn — QDN',

@@ -1,0 +1,15 @@
+---
+// Journal article: "Built it with AI? The last 20% nobody shows you"
+import Base from '../../layouts/Base.astro';
+import En from '../redesign/ArticleEn.astro';
+import Vi from '../redesign/ArticleVi.astro';
+import '../../styles/redesign.css';
+import { getLangFromUrl } from '../../i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const meta = lang === 'vi'
+  ? { title: 'Làm app bằng AI? 20% cuối không ai cho bạn thấy — QDN', desc: 'Điều gì thường gãy giữa bản demo làm bằng AI và sản phẩm người ta chịu trả tiền — kèm 8 điểm tự kiểm tra trong một buổi chiều.' }
+  : { title: 'Built it with AI? The last 20% nobody shows you — QDN', desc: 'What usually breaks between an AI-built demo and a product people pay for — and an eight-point check you can run in an afternoon.' };
+---
+<Base title={meta.title} description={meta.desc} page="article">
+  {lang === 'vi' ? <Vi /> : <En />}
+</Base>

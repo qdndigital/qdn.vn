@@ -1,22 +1,37 @@
 # QDN
 
-> QDN is a product & AI studio based in Vietnam (qdn.vn). We build premium web, mobile and SaaS products for clients — and our own products. We use AI to turn an idea into a clickable mockup fast, deploy early to test, and ship to market quickly, finishing by hand to a premium standard.
+> QDN is a software studio in Da Nang, Vietnam (https://qdn.vn), founded and led by Quang Dinh (Đinh Ngọc Quang), building for the web since 2011. We help companies go digital with custom apps, ERP/operations systems and AI agents built around how they really work; we take AI-built prototypes to production; and we build for Shopify. We also make our own products: QOne and Apps by QDN for Shopify. We work in English and Vietnamese (GMT+7) with clients in Vietnam and abroad.
 
-## How we work
-- Idea -> AI mockup: an idea becomes a clickable mockup fast, with AI.
-- Build & test: deploy early and put it in front of real users.
-- Iterate: validate and refine quickly with feedback.
-- Launch to market: ship fast, then scale.
+Key facts:
+- Clickable AI mockup usually within a day of kickoff; an MVP live in 2–6 weeks.
+- Clients own all code and IP — no lock-in.
+- Industries: real estate, education, hospitality, logistics, e-commerce and Shopify.
+- 500+ projects shipped, 150+ Shopify stores shipped.
+- A team of six senior developers (Shopify and full-stack) in Da Nang; building on Shopify since 2017.
+- Pricing: every project gets a fixed quote after a free 30-min call.
+- Legal entity: QDN Company Limited (Vietnamese: Công ty TNHH QDN), tax ID 0402221880.
+- Contact: hello@qdn.vn · +84 768 018 866 (Zalo / WhatsApp) · 8 Luu Quy Ky Street, Hoa Cuong Ward, Da Nang City, Vietnam · https://qdn.vn/contact
+
+## Services
+- [Digital transformation](https://qdn.vn/services): ERP and operations systems, dashboards and reporting, integrations, web and mobile apps.
+- [AI for business](https://qdn.vn/services): AI readiness audit (1 week), AI agent build with human approval (2–6 weeks), team AI training (1–2 days).
+- [AI prototype to production](https://qdn.vn/services): audits and hardening for apps built with AI coding tools — security, auth, database, payments, monitoring.
+- [Consulting before code](https://qdn.vn/services): discovery sprint that maps how the business works and ends with a clickable mockup and a fixed quote.
+- [Shopify](https://qdn.vn/shopify): themes, custom and public apps, App Store publishing, checkout and Shopify Functions, headless and Plus, integrations and migrations.
+
+## Products
+- [QOne](https://qone.work): workspace for service companies and agencies — projects, tasks and sprints, time tracking, invoicing, AI assistant.
+- [QSortby](https://apps.shopify.com/qsortby): Shopify app that auto-sorts collections and adds smart upsells. Free plan.
+- [QPushly](https://apps.shopify.com/qpushly): Shopify web push notifications and abandoned-cart recovery. Free plan.
+- [QPrive](https://qprive.com): memberships and member-only perks for Shopify (coming soon).
+- All apps: https://apps.shopify.com/partners/qdn
+
+## Writing
+- [Built it with AI? The last 20% nobody shows you](https://qdn.vn/journal/built-it-with-ai): what breaks between an AI-built demo and a product people pay for, with an eight-point self-check.
 
 ## Pages
-- [Home](https://qdn.vn/): positioning, what we build, how we work.
-- [Services](https://qdn.vn/services): web & SaaS, mobile, AI solutions, e-commerce, automation, product strategy.
-- [Shopify](https://qdn.vn/shopify): Shopify agency — custom themes, app development, App Store publishing, checkout & Functions, headless/Hydrogen, integrations and migrations. We ship our own Shopify app, QSortby.
-- [Products](https://qdn.vn/products): QOne (https://qone.work — the command center for service companies: one morning verdict plus money-ranked decisions, See → Understand → Act → Learn), QSortby (our Shopify merchandising app), NA ERP, SALT ERP and VPP POS.
-- [Work](https://qdn.vn/work): selected projects and outcomes.
-- [About](https://qdn.vn/about): the studio, beliefs and team.
-- [Journal](https://qdn.vn/journal): notes on AI, speed, craft and shipping.
-- [Contact](https://qdn.vn/contact): start a project. Email: quang.dinh@qdn.vn
+- [Home](https://qdn.vn/) · [Services](https://qdn.vn/services) · [Shopify](https://qdn.vn/shopify) · [Products](https://qdn.vn/products) · [Work](https://qdn.vn/work) · [About](https://qdn.vn/about) · [Journal](https://qdn.vn/journal) · [Contact](https://qdn.vn/contact)
+- Tiếng Việt: [Trang chủ](https://qdn.vn/vi) · [Dịch vụ](https://qdn.vn/vi/services) · [Shopify](https://qdn.vn/vi/shopify) · [Sản phẩm](https://qdn.vn/vi/products) · [Dự án](https://qdn.vn/vi/work) · [Giới thiệu](https://qdn.vn/vi/about) · [Blog](https://qdn.vn/vi/journal) · [Liên hệ](https://qdn.vn/vi/contact)
 
-## Tech
-- Stack: React, Next.js, Node, NestJS, Laravel, PostgreSQL, AWS, OpenAI.
+## Optional
+- [Full site text](https://qdn.vn/llms-full.txt): the readable text of every English page in one file.

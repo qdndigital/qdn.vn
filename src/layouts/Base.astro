@@ -2,12 +2,14 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
+import '../styles/redesign.css';
 import { getLangFromUrl, alternates } from '../i18n/utils';
+import { pageGraph, ARTICLE_PUBLISHED, type PageKey } from '../lib/seo';
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, page } = Astro.props as { title: string; description: string; noindex?: boolean; page?: PageKey };
 const lang = getLangFromUrl(Astro.url);
 const ogImage = new URL('/assets/og.png?v=4', Astro.site).href;
-const ogAlt = 'QDN — Idea to market, faster.'; // brand tagline, never translated
+const ogAlt = 'QDN — Software that runs your business.'; // brand tagline, never translated
 
 // hreflang alternates (and the matching og:locale tags)
 const alt = alternates(Astro.url.pathname);
@@ -18,30 +20,9 @@ const canonical = lang === 'vi' ? viHref : enHref;
 const ogLocale = lang === 'vi' ? 'vi_VN' : 'en_US';
 const ogLocaleAlt = lang === 'vi' ? 'en_US' : 'vi_VN';
 
-const jsonld = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': 'https://qdn.vn/#org',
-      name: 'QDN',
-      url: 'https://qdn.vn/',
-      email: 'quang.dinh@qdn.vn',
-      description:
-        'A product & AI studio building premium web, mobile and SaaS products. We use AI to turn an idea into a clickable mockup fast, then ship to market quickly.',
-      logo: 'https://qdn.vn/icon-512.png',
-      areaServed: 'Worldwide',
-      knowsAbout: ['Web development', 'Mobile apps', 'AI solutions', 'SaaS', 'Automation', 'E-commerce'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://qdn.vn/#website',
-      url: 'https://qdn.vn/',
-      name: 'QDN',
-      publisher: { '@id': 'https://qdn.vn/#org' },
-    },
-  ],
-};
+// Structured data: organisation, website, this page, breadcrumb and page-specific nodes (see src/lib/seo.ts)
+const jsonld = page ? pageGraph(lang, page, title, description) : null;
+const isArticle = page === 'article';
 ---
 
 <!doctype html>
@@ -56,8 +37,8 @@ const jsonld = {
     <link rel="preload" href="/fonts/jetbrainsmono-vf-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex,follow" />}
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
+        <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={enHref} />
     <link rel="alternate" hreflang="vi" href={viHref} />
     <link rel="alternate" hreflang="x-default" href={enHref} />
@@ -69,7 +50,10 @@ const jsonld = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#f4f1ea" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isArticle ? 'article' : 'website'} />
+    {isArticle && <meta property="article:published_time" content={ARTICLE_PUBLISHED} />}
+    {isArticle && <meta property="article:author" content="Quang Dinh" />}
+    {isArticle && <meta name="author" content="Quang Dinh" />}
     <meta property="og:site_name" content="QDN" />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlt} />
@@ -88,7 +72,8 @@ const jsonld = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogAlt} />
     <link rel="sitemap" href="/sitemap.xml" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+    <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
   </head>
   <body>
     <Header />
